@@ -7,7 +7,7 @@ it — or with a different minor version — is refused when joining (Jotunn's v
 
 | Mod | Version |
 |---|---|
-| BepInExPack Valheim | 5.4.2333 or newer |
+| BepInExPack Valheim | 5.4.2360 or newer |
 | Jotunn | 2.30.2 or newer |
 | YamlDotNet (ValheimModding-YamlDotNet) | 16.3.1 or newer |
 | ServerGuard | Optional, 2.2 or newer — see [Discord and ServerGuard](Discord-and-ServerGuard) |
