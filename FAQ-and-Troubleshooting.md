@@ -14,6 +14,10 @@ You do — the player who pulls the lever.
 **Do my alt characters get their own daily limit or their own boss offerings?**
 No. Everything belongs to your account, shared by all your characters.
 
+**Do the points from my single-player world count on the server?**
+No. Every world keeps its own record. A dedicated server only uses its own points and its own
+list of offerings; your own game's files are only used for worlds you host.
+
 **Does it matter which Obliterator I use?**
 No. Every Obliterator on the server feeds the same pool.
 
@@ -60,6 +64,13 @@ Lower `maxZdoOpsPerFrame` (default 500) in the [settings](Configuration).
 **Players can't join after I updated Blót.**
 - Everyone needs the same Blót version as the server.
 - With ServerGuard's allowed-mods list, update Blót's SHA-256 in `allowed_mods.yaml`.
+
+**I edited `offerings.yaml` but nothing changed.**
+- Edit the **server's** file (`BepInEx/config/Blot/offerings.yaml` on the server). Players'
+  own copies are only used for worlds they host.
+- Look for `offerings.yaml has a mistake` in `blot log` or the server log: the server keeps the
+  last good list until the file is fixed.
+- Use the prefab name (`TrophyBoar`), not the in-game name ("Boar Trophy").
 
 **How do I reset the points?**
 Stop the server and delete `BepInEx/config/Blot/<world id>/state.yaml` (pool, realm total,

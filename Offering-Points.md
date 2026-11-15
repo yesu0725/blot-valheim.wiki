@@ -1,7 +1,8 @@
 # Offering Points
 
-Every item that scores, with the server's **default** points. A server can change any of
-these in `offerings.yaml` ([Configuration](Configuration#offeringsyaml)).
+Every item that scores, with the server's **default** points. They are all listed in the
+server's `offerings.yaml`, where the admin can add, remove or re-price any of them at any time,
+without a restart ([Configuration](Configuration#offeringsyaml)).
 
 Item names are the English names from the game files. The prefab name is what the server's
 `offerings.yaml` and the `blot test offer` command use.
@@ -61,9 +62,9 @@ These score their value **every time**, and count against the daily limit.
 
 ## Every other trophy — 1 point each
 
-**Any** item whose prefab name starts with `Trophy` scores **1 point** per copy, including
-trophies added by other mods. These are the game's own, as of the game build read on
-2026-11-14:
+Every creature trophy in the game scores **1 point** per copy. Trophies added by other mods
+score nothing until the server adds them to `offerings.yaml`. These are the game's own, as of
+the game build read on 2026-11-14:
 
 | Item (in game) | Prefab name | Points |
 |---|---|---|
@@ -129,7 +130,8 @@ trophies added by other mods. These are the game's own, as of the game build rea
 
 ## Everything else — 0 points
 
-Wood, stone, metals, food, weapons, armour and every other item score **0**. They still burn.
+Wood, stone, metals, food, weapons, armour and every other item score **0**, unless the
+server adds them to `offerings.yaml`. They still burn.
 
 ## Quick maths
 

@@ -18,7 +18,7 @@ except `status` and `log` is posted to the admin Discord channel.
 | `blot bless` | Lists the blessing ids |
 | `blot bless <blessing> [minutes]` | Starts a blessing (default length if no minutes are given) |
 | `blot bless end <blessing>` | Ends a running blessing and restores the modifier |
-| `blot reload` | Reloads `offerings.yaml` and `blessings.yaml` |
+| `blot reload` | Reloads `offerings.yaml` and `blessings.yaml` now and shows what was loaded. Rarely needed: the server picks up saved changes by itself within seconds |
 | `blot log [n]` | The last n lines (default 15, up to 40) of the Blót log: rites, blessings, votes |
 
 Blessing names are forgiving: `odins_insight`, `Odin's Insight`, `odin` and `truce` all work, as

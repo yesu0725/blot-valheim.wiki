@@ -24,7 +24,7 @@ installed with it. Do the same on the server's profile.
    client**.
 3. Start the server once. It writes:
    - `BepInEx/config/com.taeguk.valheim.blot.cfg` — the settings ([Configuration](Configuration)).
-   - `BepInEx/config/Blot/offerings.yaml` and `blessings.yaml` — the editable tables.
+   - `BepInEx/config/Blot/offerings.yaml` and `blessings.yaml` — the tables, editable live.
    - `BepInEx/config/Blot/<world id>/` — the world's points and blessings.
 
 ## Single-player and hosted worlds
@@ -34,7 +34,7 @@ votes pass at once when you are the only player.
 
 ## Check that it works
 
-- The log (`BepInEx/LogOutput.log`) shows `Blot 0.3.0 loaded` on both sides, and on the server
+- The log (`BepInEx/LogOutput.log`) shows `Blot 0.3.1 loaded` on both sides, and on the server
   `Blot server active: world …, pool 0, offered 0`.
 - Hover over an Obliterator's lever in game: you should see `Blot - pool 0 | Restock sealed |
   Regrowth sealed`.

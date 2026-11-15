@@ -46,4 +46,4 @@ One mod, installed on the server **and** on every player's game.
 | Who decides a rite | A vote of the online players who have offered at least 10 points |
 | Open the Rite panel | **Left Shift + E** on the Obliterator's lever |
 
-Version: **0.3.0**.
+Version: **0.3.1**.

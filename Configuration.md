@@ -6,12 +6,20 @@ players don't need to change anything.
 | File | What |
 |---|---|
 | `BepInEx/config/com.taeguk.valheim.blot.cfg` | Settings (below). Changes need a server restart |
-| `BepInEx/config/Blot/offerings.yaml` | What scores and how much. Edit, then `blot reload` |
-| `BepInEx/config/Blot/blessings.yaml` | The blessings and their order. Edit, then `blot reload` |
+| `BepInEx/config/Blot/offerings.yaml` | Every item that scores and how much. **Live**: changes apply within seconds |
+| `BepInEx/config/Blot/blessings.yaml` | The blessings and their order. **Live**: changes apply within seconds |
 | `BepInEx/config/Blot/<world id>/state.yaml` | The world's pool, realm total, running blessings and log (written by the mod) |
 | `BepInEx/config/Blot/<world id>/contributions.yaml` | Each account's total and daily-limit use (written by the mod) |
 
 Don't edit the files in `<world id>/` while the server runs.
+
+**Only the server's files count.** On a dedicated server, players' own files are never read:
+a player's game only reports what burned, and the server scores it with its own list and keeps
+its own record. A player's `offerings.yaml` and `blessings.yaml` are used only for worlds that
+player hosts (single-player or host & play), and are created the first time they start one.
+
+**Every world keeps its own record** in its own `<world id>/` folder: points offered in a
+player's single-player world never count on a server, and the other way round.
 
 ## Settings — `com.taeguk.valheim.blot.cfg`
 
@@ -61,26 +69,48 @@ do nothing and can be deleted.
 
 ## offerings.yaml
 
+The full list of offerings: every item that scores, and its points. **Changes apply live**:
+save the file and the server uses it within a few seconds, with no restart and no command.
+
 ```yaml
-defaultTrophyPoints: 1     # any item whose prefab name starts with "Trophy" and isn't listed
-repeatBossPoints: 1        # a boss/Lord offering after the first one
+version: 2
+repeatBossPoints: 1        # a boss/Lord offering after the account's first one
+defaultTrophyPoints: 0     # an UNLISTED item whose prefab name starts with "Trophy"; 0 = only listed items score
+
 items:
-  TrophyEikthyr:
-    points: 10
-    kind: boss             # boss | lord = full value once per account, then repeatBossPoints
-  TrophySkeletonHildir:
-    points: 5
-    kind: rare             # rare | item = this value every time
-  DragonEgg:
-    points: 15
-    kind: item
+  # Bosses, by biome - full value the first time an account offers one
+  TrophyEikthyr:               { points:  10, kind: boss }
+  ...
+  # Rare trophies and items - every copy
+  DragonEgg:                   { points:  15, kind: item }
+  ...
+  # Creature trophies - every copy
+  TrophyBoar:                  { points:   1, kind: item }
+  ...
 ```
 
-- Keys are **prefab names** (the item's internal name). The full default list is on
-  [Offering Points](Offering-Points).
-- Any item can be added, not only trophies. Items that are not listed and are not trophies
-  score 0.
-- First-time `boss` and `lord` offerings skip the daily limit; `rare` and `item` always count.
+The file the server writes lists all 82 default offerings ([Offering Points](Offering-Points)).
+
+- **Add an item:** add a line with its **prefab name** (the item's internal name, such as
+  `SurtlingCore`, not "Surtling Core"), e.g. `  SurtlingCore: { points: 3, kind: item }`.
+  Any item can be added, not only trophies.
+- **Remove an item:** delete its line, or set `points: 0`. Items that are not listed score 0.
+- **`kind`:**
+
+  | kind | Scores |
+  |---|---|
+  | `boss`, `lord` | Full value the first time an account offers it, then `repeatBossPoints`. The first one skips the daily limit |
+  | `rare`, `item` | Its points every time; always counts against the daily limit |
+
+- **A mistake in the file** (a missing `}`, wrong indentation): the server ignores the file,
+  keeps the last good list, and says what is wrong in its log, in `blot log` and on the admin
+  Discord channel. Fix it and save again.
+- **Delete the file** to get the default list back (also live).
+- **Trophies from other mods** score only when they are listed, or when `defaultTrophyPoints`
+  is above 0.
+- **Coming from 0.3.0:** that file listed only bosses, Lords and rare items. It is upgraded on
+  the first start: the 59 creature trophies are added at 1 point and `defaultTrophyPoints` goes
+  from 1 to 0, so the game's own trophies score as before.
 
 ## blessings.yaml
 
@@ -118,4 +148,5 @@ blessings:
 
 `FoodRate` is how fast food runs out, so "food lasts ×1.5" is a multiplier of 0.67.
 
-Deleting a table file and restarting writes the defaults again.
+Changes to `blessings.yaml` also apply live. A file with a mistake, or with no blessings in
+it, is ignored and the last good one stays in use. Deleting it writes the defaults again.

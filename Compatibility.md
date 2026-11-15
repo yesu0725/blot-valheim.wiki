@@ -11,7 +11,7 @@ Obliterator, sets world modifiers for blessings, and rebuilds world objects for 
 | **ServerGuide** | Quests can check the world keys `blot_rite_restock` and `blot_rite_regrowth` (set the first time each rite is performed) |
 | **InterServerPortal** | Trophies brought from other worlds score normally, except cheated ones; the daily limit caps the rest |
 | **valheim-donations** | Shop items tagged `valcoin` score 0 (needs that tag in valheim-donations) |
-| **Mods that add trophies** | Any item whose prefab name starts with `Trophy` scores 1 point; give it more in `offerings.yaml` |
+| **Mods that add trophies** | Their trophies score once the server lists them in `offerings.yaml` (or sets `defaultTrophyPoints: 1` to let every unlisted trophy score 1) |
 | **Mods that change world modifiers** | Blessings multiply whatever value the world has when they start, and put it back when they end |
 
 **Every player needs Blót.** The server refuses players without it or with a different minor
